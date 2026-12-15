@@ -119,6 +119,50 @@ public function show(string $path)
 }
 ```
 
+## Cast attribute
+
+```php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+	// Dodaj automatycznie (wymagane)
+	protected $appends = [
+    	'image_path',
+	];
+
+    /**
+     * Automatycznie dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie.
+     */
+    protected function imagePath(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => ! empty($attributes['image'])
+                ? '/image/' . ltrim($attributes['image'], '/')
+                : null,
+
+            set: fn (?string $value) => [
+                'image' => $value ? Str::after(ltrim($value, '/'), 'image/') : null,
+            ],
+        );
+    }
+
+	/**
+     * Dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie atrybutu image.
+     */
+    protected function image(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => $value ? '/image/' . ltrim($value, '/') : null,
+            set: fn (?string $value) => $value ? Str::after(ltrim($value, '/'), 'image/') : null,
+        );
+    }
+}
+```
+
 ## Laravel 13 Intervention Image v3 (old samples)
 
 ```sh
