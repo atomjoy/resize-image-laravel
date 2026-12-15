@@ -134,22 +134,22 @@ class Post extends Model
 		'image_path',
 	];
 
-    /**
-     * Automatycznie dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie.
-     */
-    protected function imagePath(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes) => ! empty($attributes['image'])
-                ? '/image/' . ltrim($attributes['image'], '/')
-                : null,
-
-            set: fn (?string $value) => [
-                'image' => $value ? Str::after(ltrim($value, '/'), 'image/') : null,
-            ],
-        );
-    }
-
+	/**
+	 * Automatycznie dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie.
+	 */
+	protected function imagePath(): Attribute
+	{
+		return Attribute::make(
+			get: fn (mixed $value, array $attributes) => ! empty($attributes['image'])
+				? '/image/' . ltrim($attributes['image'], '/')
+				: null,
+	
+			set: fn (?string $value) => [
+				'image' => $value ? Str::after(ltrim($value, '/'), 'image/') : null,
+			],
+		);
+	}
+	
 	/**
 	 * Dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie atrybutu image.
 	 */
