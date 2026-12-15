@@ -94,7 +94,7 @@ class ImageController extends Controller
 
 ### Display Images (Private / local)
 
-Kiedy zapisujesz z ->store('images', 'local'); lub ->store('images')  pliki są prywatne i trafiają do `storage/app/private/images`.
+Kiedy zapisujesz z `->store('images', 'local')` lub `->store('images')`  pliki są prywatne i trafiają do `storage/app/private/images`.
 
 ```php
 // Show images
