@@ -153,13 +153,13 @@ class Post extends Model
 	/**
 	 * Dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie atrybutu image.
 	 */
-    protected function image(): Attribute
-    {
-        return Attribute::make(
-            get: fn (?string $value) => $value ? '/image/' . ltrim($value, '/') : null,
-            set: fn (?string $value) => $value ? Str::after(ltrim($value, '/'), 'image/') : null,
-        );
-    }
+	protected function image(): Attribute
+	{
+		return Attribute::make(
+			get: fn (?string $value) => $value ? '/image/' . ltrim($value, '/') : null,
+			set: fn (?string $value) => $value ? Str::after(ltrim($value, '/'), 'image/') : null,
+		);
+	}
 }
 ```
 
