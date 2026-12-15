@@ -225,6 +225,8 @@ public function show(string $path)
 
 ## Cast attribute
 
+Zamiast globalnie można dodać atrybuty lokalnie w kontrolerach z $posts = Post::all()->append('image_path');
+
 ```php
 namespace App\Models;
 
@@ -233,7 +235,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
-	// Dodaj automatycznie (wymagane)
+	// Dodaj globalnie do modelu (wymagane)
 	protected $appends = [
 		'image_path',
 	];
