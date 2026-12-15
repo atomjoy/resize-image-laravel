@@ -37,33 +37,35 @@ class ImageController extends Controller
 
     public function store(Request $request)
     {
-        // Validate file
+        // Validate
         $request->validate([
             'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
-        // File goes to storage/app/public/images (unique file name)
-        $path = $request->file('image')->store('images', 'public');
+		// Plik idzie do storage/app/public/images (inikalna nazwa)
+		$path = $request->file('image')->store('images', 'public');
 
+		// Avatar webp
 		$path = $request->image('image')
-            ->orient()                        // Poprawia obrót na podstawie danych EXIF (np. ze smartfona)
-            ->cover(400, 400)                 // Przycina i skaluje do kwadratu 400x400 px
-            ->toWebp()                        // Konwertuje format do .webp
-            ->quality(80)                     // Opcjonalnie: ustawia jakość kompresji (domyślnie 80)
-            ->storePublicly('images', 'public'); // Zapisuje w storage/app/public/images z unikalną nazwą .webp
-
-		// Z własną nazwą
+			->orient()                        // Poprawia obrót na podstawie danych EXIF (np. ze smartfona)
+			->cover(400, 400)                 // Przycina i skaluje do kwadratu 400x400 px
+			->toWebp()                        // Konwertuje format do .webp
+			->quality(100)                    // Opcjonalnie: ustawia jakość kompresji (domyślnie 80)
+			->storePublicly('images', 'public'); // Zapisuje w storage/app/public/images z unikalną nazwą .webp
+		
+		// Z własną nazwą webp
 		$path = $request->image('image')
-		    ->cover(400, 400)
-		    ->toWebp()
-		    ->storePubliclyAs('images', 'super-avatar.webp', 'public');
-
+			->scaleDown(width: 1200)
+			->toWebp()
+			->quality(100)
+			->storePubliclyAs('images', 'super-avatar.webp', 'public');
+		
 		// Różne rozmiary
 		$source = $request->image('image')->orient();		
-		$thumbPath = $source->cover(200, 200)->toWebp()->storePublicly('images/thumbs', 'public');
-		$fullPath  = $source->scaleDown(width: 1200)->toWebp()->storePublicly('images/full', 'public');
+		$thumbPath = $source->cover(200, 200)->toWebp()->quality(100)->storePublicly('images/thumbs', 'public');
+		$fullPath  = $source->scaleDown(width: 1200)->toWebp()->quality(100)->storePublicly('images/full', 'public');
 
-
+		// Zapis do db
         // Post::create(['image' => $path]);
 
         return back()
