@@ -64,6 +64,23 @@ class ImageController extends Controller
 		$source = $request->image('image')->orient();		
 		$thumbPath = $source->cover(200, 200)->toWebp()->quality(100)->storePublicly('images/thumbs', 'public');
 		$fullPath  = $source->scaleDown(width: 1200)->toWebp()->quality(100)->storePublicly('images/full', 'public');
+
+		// Prywatne pliki unikalna nazwa
+		$path = $request->image('image')
+			->orient()
+			->scaleDown(width: 1200)
+			->toWebp()
+			->quality(100)
+			->store('images', 'local'); // Private files get with /image/...
+
+		// Prywatne pliki własna nazwa
+		$filename = 'avatar-' . time() . '.webp';		
+		$path = $request->image('image')
+			->orient()
+			->scaleDown(width: 1200)
+			->toWebp()
+			->quality(100)
+			->storeAs('images', $filename, 'local'); // Private files get with /image/...
 		
 		// Zapis do db
 		// Post::create(['image' => $path]);
@@ -72,6 +89,33 @@ class ImageController extends Controller
 			->with('success', 'Obraz został pomyślnie przesłany!')
 			->with('path', $path);
 	}
+}
+```
+
+### Display Images (Private / local)
+
+Kiedy zapisujesz z ->store('images', 'local'); lub ->store('images')  pliki są prywatne i trafiają do `storage/app/private/images`.
+
+```php
+// Show images
+Route::get('/image/{path}', [ImageController::class, 'show'])
+	->where('path', '.*');
+	// Opcjonalnie
+    // ->middleware('auth') 
+    // ->name('image.show');
+
+// ImageController
+public function show(string $path)
+{
+    // Sprawdź, czy plik istnieje na dysku 'local'
+    if (!Storage::disk('local')->exists($path)) {
+        abort(404);
+    }
+
+    // Opcjonalnie: sprawdź tutaj, czy zalogowany użytkownik ma prawo zobaczyć to zdjęcie
+
+    // Zwróć plik bezpośrednio do przeglądarki (wyświetli się w tagu <img src="/image/images/filename.webp">)
+    return Storage::disk('local')->response($path); // 
 }
 ```
 
