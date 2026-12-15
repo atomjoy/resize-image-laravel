@@ -42,7 +42,7 @@ class ImageController extends Controller
 			'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
 		]);
 		
-		// Plik idzie do storage/app/public/images (inikalna nazwa)
+		// Plik idzie do storage/app/public/images (unikalna nazwa)
 		$path = $request->file('image')->store('images', 'public');
 		
 		// Avatar webp
