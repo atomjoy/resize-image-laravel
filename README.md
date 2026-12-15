@@ -13,6 +13,67 @@ Upload, Resize and Save images with Intervention Image v4 / v3 in Laravel Storag
 </form>
 ```
 
+## Upload form Vue
+
+```ts
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useForm } from '@inertiajs/vue3'
+
+interface AvatarForm {
+    image: File | null
+}
+
+const fileInput = ref<HTMLInputElement | null>(null)
+
+const form = useForm<AvatarForm>({
+    image: null,
+})
+
+function handleFileChange(event: Event): void {
+    const target = event.target as HTMLInputElement
+    form.image = target.files?.[0] ?? null
+}
+
+function submit(): void {
+    form.post('/upload/avatar', {
+        forceFormData: true,
+        onSuccess: () => {
+            form.reset('image')
+            if (fileInput.value) {
+                fileInput.value.value = ''
+            }
+        },
+    })
+}
+</script>
+
+<template>
+    <form @submit.prevent="submit">
+        <label for="image">Image</label>
+        <input
+            ref="fileInput"
+            id="image"
+            type="file"
+            accept="image/*"
+            @change="handleFileChange"
+        />
+
+        <div v-if="form.errors.image" style="color: red;">
+            {{ form.errors.image }}
+        </div>
+
+        <progress v-if="form.progress" :value="form.progress.percentage" max="100">
+            {{ form.progress.percentage }}%
+        </progress>
+
+        <button type="submit" :disabled="form.processing || !form.image">
+            {{ form.processing ? 'Wysyłanie...' : 'Upload' }}
+        </button>
+    </form>
+</template>
+```
+
 ## Storage Upload Laravel 13 Intervention v4
 
 W Laravel 13 instaluj `composer require intervention/image:^4.0` i wtedy możesz tak.
