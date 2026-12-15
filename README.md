@@ -1,6 +1,6 @@
-# Resize images with Intervention Image v3 in Laravel Storage
+# Resize images with Intervention Image v4 and v3 in Laravel Storage
 
-Upload, Resize and Save images with Intervention Image v3 in Laravel Storage. Test UploadedFile::fake() with real image file.
+Upload, Resize and Save images with Intervention Image v4 / v3 in Laravel Storage. Test UploadedFile::fake() with real image file.
 
 ## Upload form
 
@@ -13,10 +13,70 @@ Upload, Resize and Save images with Intervention Image v3 in Laravel Storage. Te
 </form>
 ```
 
-## Install Intervention Image
+## Storage Upload Laravel 13 Intervention v4
+
+W Laravel 13 instaluj `composer require intervention/image:^4.0` i wtedy możesz tak.
+
+• Obróbka obrazów. W nowszych wersjach Laravela (od wersji 13) możesz też skorzystać z wbudowanej fasady Illuminate\Support\Facades\Image, aby przed zapisem zmienić rozmiar lub przekonwertować plik do formatu WebP (np. Image::fromStorage(...) lub $request->image('image')->cover(400, 400)->toWebp()).
+• Wyświetlanie zapisanego pliku. Aby wyświetlić obrazek w dowolnym widoku, użyj funkcji pomocniczej asset('storage/' . $path) lub Storage::url($path).
+• Jeśli chcesz nadać plikowi konkretną nazwę zamiast losowego ciągu znaków, użyj metody storeAs('images', 'nowa-nazwa.jpg', 'public').
+
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class ImageController extends Controller
+{
+    public function create()
+    {
+        return view('upload');
+    }
+
+    public function store(Request $request)
+    {
+        // Validate file
+        $request->validate([
+            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+        ]);
+
+        // File goes to storage/app/public/images (unique file name)
+        $path = $request->file('image')->store('images', 'public');
+
+		$path = $request->image('image')
+            ->orient()                        // Poprawia obrót na podstawie danych EXIF (np. ze smartfona)
+            ->cover(400, 400)                 // Przycina i skaluje do kwadratu 400x400 px
+            ->toWebp()                        // Konwertuje format do .webp
+            ->quality(80)                     // Opcjonalnie: ustawia jakość kompresji (domyślnie 80)
+            ->storePublicly('images', 'public'); // Zapisuje w storage/app/public/images z unikalną nazwą .webp
+
+		// Z własną nazwą
+		$path = $request->image('image')
+		    ->cover(400, 400)
+		    ->toWebp()
+		    ->storePubliclyAs('images', 'super-avatar.webp', 'public');
+
+		// Różne rozmiary
+		$source = $request->image('image')->orient();		
+		$thumbPath = $source->cover(200, 200)->toWebp()->storePublicly('images/thumbs', 'public');
+		$fullPath  = $source->scaleDown(width: 1200)->toWebp()->storePublicly('images/full', 'public');
+
+
+        // Post::create(['image' => $path]);
+
+        return back()
+            ->with('success', 'Obraz został pomyślnie przesłany!')
+            ->with('path', $path);
+    }
+}
+```
+
+## Laravel 13 Intervention Image v3 (old samples)
 
 ```sh
-composer require intervention/image
+composer require intervention/image:^3.0
 ```
 
 ## Change default disk (public, ftp, sftp, s3)
