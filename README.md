@@ -224,7 +224,7 @@ class Post extends Model
 }
 ```
 
-## Laravel 13 Intervention Image v3 (old samples)
+# Laravel 13 Intervention Image v3 (old samples)
 
 ```sh
 composer require intervention/image:^3.0
