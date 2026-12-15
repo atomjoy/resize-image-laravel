@@ -37,14 +37,14 @@ class ImageController extends Controller
 
     public function store(Request $request)
     {
-        // Validate
-        $request->validate([
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-        ]);
-
+		// Validate
+		$request->validate([
+			'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+		]);
+		
 		// Plik idzie do storage/app/public/images (inikalna nazwa)
 		$path = $request->file('image')->store('images', 'public');
-
+		
 		// Avatar webp
 		$path = $request->image('image')
 			->orient()                        // Poprawia obrót na podstawie danych EXIF (np. ze smartfona)
@@ -64,13 +64,13 @@ class ImageController extends Controller
 		$source = $request->image('image')->orient();		
 		$thumbPath = $source->cover(200, 200)->toWebp()->quality(100)->storePublicly('images/thumbs', 'public');
 		$fullPath  = $source->scaleDown(width: 1200)->toWebp()->quality(100)->storePublicly('images/full', 'public');
-
+		
 		// Zapis do db
-        // Post::create(['image' => $path]);
-
-        return back()
-            ->with('success', 'Obraz został pomyślnie przesłany!')
-            ->with('path', $path);
+		// Post::create(['image' => $path]);
+		
+		return back()
+			->with('success', 'Obraz został pomyślnie przesłany!')
+			->with('path', $path);
     }
 }
 ```
