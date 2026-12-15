@@ -13,7 +13,50 @@ Upload, Resize and Save images with Intervention Image v4 / v3 in Laravel Storag
 </form>
 ```
 
-## Upload form Vue
+## Upload Form Vue
+
+```ts
+<script setup>
+import { useForm } from '@inertiajs/vue3'
+
+const form = useForm({
+    image: null,
+})
+
+function submit() {
+    form.post('/upload/avatar', {
+        forceFormData: true,
+        onSuccess: () => form.reset('image'),
+    })
+}
+</script>
+
+<template>
+    <form @submit.prevent="submit">
+        <label for="image">Image</label>
+        <input
+            id="image"
+            type="file"
+            accept="image/*"
+            @input="form.image = $event.target.files[0]"
+        />
+
+        <div v-if="form.errors.image" style="color: red;">
+            {{ form.errors.image }}
+        </div>
+
+        <progress v-if="form.progress" :value="form.progress.percentage" max="100">
+            {{ form.progress.percentage }}%
+        </progress>
+
+        <button type="submit" :disabled="form.processing">
+            {{ form.processing ? 'Wysyłanie...' : 'Upload' }}
+        </button>
+    </form>
+</template>
+```
+
+## Upload form Vue Ts
 
 ```ts
 <script setup lang="ts">
