@@ -101,8 +101,8 @@ Kiedy zapisujesz z ->store('images', 'local'); lub ->store('images')  pliki są 
 Route::get('/image/{path}', [ImageController::class, 'show'])
 	->where('path', '.*');
 	// Opcjonalnie
-    // ->middleware('auth') 
-    // ->name('image.show');
+	// ->middleware('auth') 
+	// ->name('image.show');
 
 // ImageController
 public function show(string $path)
