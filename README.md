@@ -131,7 +131,7 @@ class Post extends Model
 {
 	// Dodaj automatycznie (wymagane)
 	protected $appends = [
-    	'image_path',
+		'image_path',
 	];
 
     /**
@@ -151,8 +151,8 @@ class Post extends Model
     }
 
 	/**
-     * Dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie atrybutu image.
-     */
+	 * Dodaje '/image/' przy odczycie oraz wycina '/image/' przy zapisie atrybutu image.
+	 */
     protected function image(): Attribute
     {
         return Attribute::make(
