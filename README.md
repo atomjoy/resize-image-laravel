@@ -121,9 +121,9 @@ function submit(): void {
 
 W Laravel 13 instaluj `composer require intervention/image:^4.0` i wtedy możesz tak.
 
-- Obróbka obrazów. W nowszych wersjach Laravela (od wersji 13) możesz też skorzystać z wbudowanej fasady Illuminate\Support\Facades\Image, aby przed zapisem zmienić rozmiar lub przekonwertować plik do formatu WebP (np. Image::fromStorage(...) lub $request->image('image')->cover(400, 400)->toWebp()).
-- Wyświetlanie zapisanego pliku. Aby wyświetlić obrazek w dowolnym widoku, użyj funkcji pomocniczej asset('storage/' . $path) lub Storage::url($path).
-- Jeśli chcesz nadać plikowi konkretną nazwę zamiast losowego ciągu znaków, użyj metody storeAs('images', 'nowa-nazwa.jpg', 'public').
+- Obróbka obrazów. W nowszych wersjach Laravela (od wersji 13) możesz też skorzystać z wbudowanej fasady Illuminate\Support\Facades\Image, aby przed zapisem zmienić rozmiar lub przekonwertować plik do formatu WebP (np. `$request->image('image')->cover(400, 400)->toWebp()`).
+- Wyświetlanie zapisanego pliku. Aby wyświetlić obrazek w dowolnym widoku, użyj funkcji pomocniczej `asset('storage/' . $path)` lub `Storage::url($path)`.
+- Jeśli chcesz nadać plikowi konkretną nazwę zamiast losowego ciągu znaków, użyj metody `storeAs('images', 'nowa-nazwa.jpg', 'public')`.
 
 ```php
 <?php
