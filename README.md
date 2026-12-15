@@ -30,13 +30,13 @@ use Illuminate\Http\Request;
 
 class ImageController extends Controller
 {
-    public function create()
-    {
-        return view('upload');
-    }
-
-    public function store(Request $request)
-    {
+	public function create()
+	{
+		return view('upload');
+	}
+	
+	public function store(Request $request)
+	{
 		// Validate
 		$request->validate([
 			'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
@@ -71,7 +71,7 @@ class ImageController extends Controller
 		return back()
 			->with('success', 'Obraz został pomyślnie przesłany!')
 			->with('path', $path);
-    }
+	}
 }
 ```
 
